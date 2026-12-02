@@ -1,6 +1,6 @@
 (function () {
   // ÄNDRA HÄR: er riktiga e-postadress
-  var EMAIL = "[ER-EPOST]";
+  var EMAIL = "synlig.uf1@gmail.com";
 
   // Mobilmeny: öppna/stäng
   var nav = document.getElementById("nav");
