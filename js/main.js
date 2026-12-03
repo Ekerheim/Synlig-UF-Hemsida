@@ -38,26 +38,86 @@
     items.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  // Kontaktformulär: kollar fälten och öppnar mejlprogrammet
+  // Kontaktformulär: kollar fälten och skickar direkt till vår inkorg via FormSubmit
   var form = document.getElementById("contact-form");
   var msg = document.getElementById("form-msg");
+  var submitBtn = form.querySelector('button[type="submit"]');
+  function showMsg(text) {
+    msg.textContent = text;
+    msg.classList.add("show");
+  }
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var d = new FormData(form);
     var namn = (d.get("namn") || "").trim();
+    var foretag = (d.get("foretag") || "").trim();
     var epost = (d.get("epost") || "").trim();
     var text = (d.get("meddelande") || "").trim();
     if (!namn || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost) || !text) {
-      msg.textContent = "Fyll i namn, en giltig e-postadress och ett meddelande.";
-      msg.classList.add("show");
+      showMsg("Fyll i namn, en giltig e-postadress och ett meddelande.");
       return;
     }
-    var subject = "Förfrågan från " + namn + (d.get("foretag") ? " (" + d.get("foretag") + ")" : "");
-    var body = text + "\n\n" + namn + "\n" + epost;
-    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    msg.textContent = "Tack! Ditt mejlprogram öppnas – tryck på skicka där.";
-    msg.classList.add("show");
+    submitBtn.disabled = true;
+    var btnText = submitBtn.textContent;
+    submitBtn.textContent = "Skickar…";
+    msg.classList.remove("show");
+
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        Namn: namn,
+        "Företag": foretag || "–",
+        email: epost, // gör att "Svara" i mejlet går direkt till kunden
+        Meddelande: text,
+        _subject: "Ny förfrågan från " + namn + (foretag ? " (" + foretag + ")" : ""),
+        _template: "table",
+        _captcha: "false",
+        _honey: d.get("_honey") || ""
+      })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.success === true || data.success === "true") {
+          form.reset();
+          showMsg("Tack! Vi har fått din förfrågan och hör av oss så snart vi kan.");
+        } else {
+          throw new Error(data.message || "Okänt fel");
+        }
+      })
+      .catch(function () {
+        showMsg("Något gick fel när förfrågan skulle skickas. Försök igen, eller mejla oss direkt på " + EMAIL + ".");
+      })
+      .finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = btnText;
+      });
   });
+
+  // Showreel: spelas upp med ljud när man trycker på play-knappen
+  var video = document.getElementById("showreel");
+  var playBtn = document.getElementById("play-btn");
+  if (video && playBtn) {
+    var frame = video.closest(".viewfinder");
+    function stopReel() {
+      frame.classList.remove("playing", "loading");
+      video.controls = false;
+    }
+    playBtn.addEventListener("click", function () {
+      // Rutan förblir mörkblå tills videon faktiskt har laddat och börjar spela
+      frame.classList.add("loading");
+      if (video.currentTime > 0) video.currentTime = 0;
+      var p = video.play();
+      if (p && p.catch) p.catch(stopReel);
+    });
+    video.addEventListener("playing", function () {
+      frame.classList.remove("loading");
+      frame.classList.add("playing");
+      video.controls = true;
+    });
+    video.addEventListener("ended", stopReel);
+    video.addEventListener("error", stopReel);
+  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

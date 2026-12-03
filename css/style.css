@@ -60,7 +60,14 @@ p{margin:0}
 .rec .dot{background:#FF4D3D;width:12px;height:12px}
 .spec{position:absolute;top:48px;right:100px;font-size:14px;letter-spacing:.08em}
 .play-area{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;color:var(--muted-dark);font-size:16px}
-.play{width:96px;height:96px;border-radius:50%;border:none;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:ring 1.8s ease-out infinite;transition:transform .2s}
+.play-wrap{position:relative;display:flex}
+.play-wrap::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;animation:ring 1.8s ease-out infinite}
+.play{position:relative;width:96px;height:96px;border-radius:50%;border:none;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.viewfinder video{opacity:0;transition:opacity .8s ease}
+.viewfinder .corners,.viewfinder .rec,.viewfinder .spec,.viewfinder .play-area,.viewfinder .timeline{transition:opacity .8s ease}
+.viewfinder.playing video{opacity:1}
+.viewfinder.playing .corners,.viewfinder.playing .rec,.viewfinder.playing .spec,.viewfinder.playing .play-area,.viewfinder.playing .timeline{opacity:0;pointer-events:none}
+.viewfinder.loading .play{cursor:progress}
 .play:hover{transform:scale(1.08)}
 .play svg{width:36px;height:36px}
 .timeline{position:absolute;bottom:48px;left:100px;right:100px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}

@@ -26,7 +26,7 @@ Hemsidan för Synlig UF, en videobyrå inom Ung Företagsamhet. Den är en vanli
 - `[X]` dagar: hur snabbt ni svarar
 - `[ER-EPOST]`, `[TELEFON]`, `[ERT-KONTO]` för kontaktuppgifterna
 
-Öppna också `js/main.js` och byt `[ER-EPOST]` på raden `var EMAIL = "[ER-EPOST]";` till er riktiga e-postadress. Kontaktformuläret skickar dit.
+Kontaktformuläret skickar förfrågningar direkt till e-postadressen på raden `var EMAIL = "...";` i `js/main.js`, via den gratis tjänsten [FormSubmit](https://formsubmit.co). Första gången någon skickar formuläret mejlar FormSubmit en aktiveringslänk till den adressen. Klicka på den, annars kommer inga förfrågningar fram.
 
 ### Lägga in bilder och video
 

@@ -124,8 +124,13 @@
 
         <div class="viewfinder-wrap rise d2">
           <div class="viewfinder">
-            <!-- SHOWREEL: lägg er video här, t.ex.
-      <video src="showreel.mp4" autoplay muted loop playsinline></video> -->
+            <!-- SHOWREEL: laddas och spelas först när man trycker på play-knappen -->
+            <video
+              id="showreel"
+              src="assets/synlig_showreel.mov"
+              preload="none"
+              playsinline
+            ></video>
             <div class="corners" aria-hidden="true">
               <i></i><i></i><i></i><i></i>
             </div>
@@ -134,7 +139,8 @@
             </div>
             <div class="spec" aria-hidden="true">4K · 25 FPS</div>
             <div class="play-area">
-              <button class="play" type="button" aria-label="Spela showreel">
+              <div class="play-wrap">
+              <button class="play" id="play-btn" type="button" aria-label="Spela showreel">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -146,7 +152,8 @@
                   <path d="M8 5l11 7-11 7z" />
                 </svg>
               </button>
-              <span>[Er showreel här]</span>
+              </div>
+              <span>Se vår showreel</span>
             </div>
             <div class="timeline" aria-hidden="true"><span></span></div>
           </div>
@@ -438,9 +445,18 @@
               <a href="https://www.instagram.com/synlig_uf/" target="_blank" rel="noopener">@synlig_uf på Instagram</a>
             </div>
           </div>
-          <!-- Formuläret öppnar besökarens mejlprogram med texten ifylld.
+          <!-- Formuläret skickas direkt till er inkorg via FormSubmit (formsubmit.co).
          Adressen står i js/main.js (var EMAIL). -->
           <form id="contact-form" novalidate>
+            <!-- Fälla för spambottar: dold för människor, ska lämnas tom -->
+            <input
+              type="text"
+              name="_honey"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              style="display: none"
+            />
             <div class="form-row">
               <label
                 >Namn
