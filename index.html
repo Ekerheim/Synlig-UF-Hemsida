@@ -463,17 +463,59 @@
                 <input type="text" name="namn" autocomplete="name" required
               /></label>
               <label
-                >Företag
-                <input type="text" name="foretag" autocomplete="organization"
+                >E-post
+                <input type="email" name="epost" autocomplete="email" required
               /></label>
             </div>
+            <div class="form-row">
+              <label
+                >Företag
+                <input
+                  type="text"
+                  name="foretag"
+                  autocomplete="organization"
+                  required
+              /></label>
+              <label
+                >Bransch
+                <input
+                  type="text"
+                  name="bransch"
+                  placeholder="T.ex. restaurang, frisör, bygg"
+                  required
+              /></label>
+            </div>
+            <div class="form-row">
+              <label
+                >Plattform
+                <select name="plattform" required>
+                  <option value="" selected disabled>Välj plattform</option>
+                  <option>TikTok</option>
+                  <option>Instagram</option>
+                  <option>YouTube</option>
+                  <option>Flera plattformar</option>
+                  <option>Vet inte än</option>
+                </select>
+              </label>
+              <label
+                >Typ av film
+                <select name="typ" required>
+                  <option value="" selected disabled>Välj typ</option>
+                  <option>Reklamfilm</option>
+                  <option>Klipp för sociala medier</option>
+                  <option>Porträtt</option>
+                  <option>Foto</option>
+                  <option>Annat</option>
+                </select>
+              </label>
+            </div>
             <label
-              >E-post
-              <input type="email" name="epost" autocomplete="email" required
-            /></label>
-            <label
-              >Vad vill ni göra?
-              <textarea name="meddelande" rows="5" required></textarea>
+              >Berätta mer (valfritt)
+              <textarea
+                name="meddelande"
+                rows="4"
+                placeholder="Vad vill ni att filmen ska visa? Har ni en deadline eller budget?"
+              ></textarea>
             </label>
             <button type="submit" class="btn btn-blue">Skicka förfrågan</button>
             <div class="form-msg" id="form-msg" role="status"></div>

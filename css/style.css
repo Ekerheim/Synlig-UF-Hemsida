@@ -137,8 +137,12 @@ p{margin:0}
 form{display:flex;flex-direction:column;gap:18px;padding:36px;border-radius:24px;background:var(--white);color:var(--navy)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
-input,textarea{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid #C9D7F7;border-radius:12px;font-size:17px;font-family:inherit;background:#F4F7FF;color:var(--navy);transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(1,98,252,.18)}
+input,textarea,select{width:100%;min-height:52px;padding:12px 16px;border:1.5px solid #C9D7F7;border-radius:12px;font-size:17px;font-family:inherit;background:#F4F7FF;color:var(--navy);transition:border-color .2s,box-shadow .2s}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304143E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+select:invalid{color:#7C8AA8}
+select option{color:var(--navy)}
+input::placeholder,textarea::placeholder{color:#7C8AA8}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(1,98,252,.18)}
 textarea{resize:vertical;min-height:130px}
 .form-msg{display:none;padding:14px 16px;border-radius:12px;background:#E9F0FF;font-weight:600}
 .form-msg.show{display:block}

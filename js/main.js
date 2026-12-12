@@ -52,9 +52,12 @@
     var namn = (d.get("namn") || "").trim();
     var foretag = (d.get("foretag") || "").trim();
     var epost = (d.get("epost") || "").trim();
+    var bransch = (d.get("bransch") || "").trim();
+    var plattform = d.get("plattform") || "";
+    var typ = d.get("typ") || "";
     var text = (d.get("meddelande") || "").trim();
-    if (!namn || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost) || !text) {
-      showMsg("Fyll i namn, en giltig e-postadress och ett meddelande.");
+    if (!namn || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(epost) || !foretag || !bransch || !plattform || !typ) {
+      showMsg("Fyll i namn, en giltig e-postadress, företag, bransch, plattform och typ av film.");
       return;
     }
     submitBtn.disabled = true;
@@ -67,10 +70,13 @@
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         Namn: namn,
-        "Företag": foretag || "–",
+        "Företag": foretag,
         email: epost, // gör att "Svara" i mejlet går direkt till kunden
-        Meddelande: text,
-        _subject: "Ny förfrågan från " + namn + (foretag ? " (" + foretag + ")" : ""),
+        Bransch: bransch,
+        Plattform: plattform,
+        "Typ av film": typ,
+        Meddelande: text || "–",
+        _subject: "Ny förfrågan: " + typ + " för " + plattform + " – " + foretag,
         _template: "table",
         _captcha: "false",
         _honey: d.get("_honey") || ""
