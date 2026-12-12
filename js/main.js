@@ -125,5 +125,26 @@
     video.addEventListener("error", stopReel);
   }
 
+  // Vårt arbete: pilarna scrollar raden, och blir gråa vid början/slutet
+  document.querySelectorAll(".case-group").forEach(function (group) {
+    var row = group.querySelector(".case-row");
+    var arrows = group.querySelectorAll(".case-arrow");
+    if (!row || !arrows.length) return;
+    function update() {
+      var max = row.scrollWidth - row.clientWidth - 2;
+      arrows[0].disabled = row.scrollLeft <= 2;
+      arrows[1].disabled = row.scrollLeft >= max;
+      group.querySelector(".case-nav").style.visibility = max > 0 ? "" : "hidden";
+    }
+    arrows.forEach(function (a) {
+      a.addEventListener("click", function () {
+        row.scrollBy({ left: Number(a.dataset.dir) * row.clientWidth * 0.8, behavior: "smooth" });
+      });
+    });
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
